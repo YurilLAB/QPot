@@ -10,7 +10,7 @@
           "sha256": "4322f0bc4ab1ce5f74883fc8af4262cc44a674663db03b0634e557cf99e7dccf"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -49,7 +49,7 @@
           "sha256": "4322f0bc4ab1ce5f74883fc8af4262cc44a674663db03b0634e557cf99e7dccf"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -85,7 +85,7 @@
       "ruleId": "go/disabled-certificate-check",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -124,7 +124,7 @@
       "ruleId": "go/weak-sensitive-data-hashing",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -151,7 +151,7 @@
       "ruleId": "go/weak-sensitive-data-hashing",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -193,7 +193,7 @@
       "ruleId": "go/weak-sensitive-data-hashing",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -217,7 +217,7 @@
       "ruleId": "go/weak-sensitive-data-hashing",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -244,7 +244,7 @@
           "sha256": "4322f0bc4ab1ce5f74883fc8af4262cc44a674663db03b0634e557cf99e7dccf"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -280,7 +280,7 @@
       "ruleId": "go/weak-sensitive-data-hashing",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -297,11 +297,11 @@
     {
       "disposition": "false-positive",
       "justification": "prepareOwnership first calls the exact finite deployProfileFor switch. Unknown input has no RunAsUID/OwnedSubdirs and returns before constructing a path or invoking Docker. The two reachable ownership profiles use compile-time catalog names and fixed subdirectory literals; an attacker-controlled traversal/absolute name cannot select a profile. No case is accepted merely because another API happened to validate it. The helper receives that catalog-derived local directory as an argv bind value, without a shell. The independent negative traversal/absolute/unknown-name probe creates no filesystem entries and invokes no Docker helper; the refrigeration positive control creates exactly its declared logs/state directories.",
-      "resultSHA256": "336e7c087331eab4793604dc13e4565fdc56945830d0887ae63c0c8dc6572fd6",
+      "resultSHA256": "85fbc4050bac490c05ffb70f353479b55c581f627bc37f07ef998289dfab439b",
       "ruleId": "go/path-injection",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -313,7 +313,7 @@
           "sha256": "8570846033d8d8e2f564e25025930f15090536b9d7a83b127c28646e014c1fc1"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -339,11 +339,11 @@
     {
       "disposition": "false-positive",
       "justification": "prepareOwnership first calls the exact finite deployProfileFor switch. Unknown input has no RunAsUID/OwnedSubdirs and returns before constructing a path or invoking Docker. The two reachable ownership profiles use compile-time catalog names and fixed subdirectory literals; an attacker-controlled traversal/absolute name cannot select a profile. No case is accepted merely because another API happened to validate it. The helper receives that catalog-derived local directory as an argv bind value, without a shell. The independent negative traversal/absolute/unknown-name probe creates no filesystem entries and invokes no Docker helper; the refrigeration positive control creates exactly its declared logs/state directories.",
-      "resultSHA256": "2c96100f8b759eb4af95370cfdedf0ab0404f06a7bd52b9ada28d785e6d78e0e",
+      "resultSHA256": "cb8b5b978ce4ef669d4c12275dd9447c779b5f29aa3112ce3b6c5d9f7a6d3cfb",
       "ruleId": "go/path-injection",
       "sourceSHA256": {
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -355,7 +355,7 @@
           "sha256": "8570846033d8d8e2f564e25025930f15090536b9d7a83b127c28646e014c1fc1"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -380,7 +380,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "e3de2a28c4c83ebf18570eb5999c18b7b2365e0fa499c7b62244a367580e8fc4",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -388,10 +388,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -407,7 +407,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "70ed6a910fbdd1060a2c6d11cd0bf4f76bbae6cdb106a26dd976847eb82f1258",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -415,10 +415,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -434,7 +434,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "f4af9fdaf21c1339c748c331b355f28b639c5455ce957b364f9f06530f3dcb24",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -442,10 +442,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -461,24 +461,24 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
-      "resultSHA256": "9da407bc597094d918f707a465949016ad46c0b8395649d2fb2157a02db45187",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "resultSHA256": "dc1f4c7ae440f22109f77498209f1a6952ebd8a7e35c0a1de9711b6fb0652b78",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
         "cmd/qpot/main.go": {
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -500,24 +500,24 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
-      "resultSHA256": "84e407f091b7d90804ab1db144ae2e72401c15ae8f37001fd1b3b40607c3e696",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "resultSHA256": "fe70c721f4f90aa164579b1bb7e808cb387c1fb36388d9d9920b1ebec4d82cce",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
         "cmd/qpot/main.go": {
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -539,24 +539,24 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
-      "resultSHA256": "cac8e8f39c5b31f43f141e6f8dca44debea14d8ae3af13d3d13a65e4aeb06a77",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "resultSHA256": "6dd5ca7b1d613c3f1740ff75636fdfeb6d650bced58848844d1576d8ad1396ad",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
         "cmd/qpot/main.go": {
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -578,24 +578,24 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
-      "resultSHA256": "d380d1389c702fad3bddd2471d44b3ac19d44fc530b75d19144db17ce2e53785",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "resultSHA256": "692020d0bd5a4c5008a751bcb85bcb46080b0f98d9406f576bd90d4be9cb7b97",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
         "cmd/qpot/main.go": {
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/instance/settings.go": {
           "sha256": "240ea1b108ec478adc6ad850fa16f5bf8d9919ee0c166f2b87c302fbf4bdb26a"
@@ -617,7 +617,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "391a435b01a44b6ff4e7aa7be471d900c7df8a1a25d934b6ec97ba5733a72fb3",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -625,10 +625,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -644,7 +644,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "251a85c83622e05a6fe8b810d1678348c2be99751ce167d469b706222a73c748",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -652,10 +652,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -674,18 +674,18 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
-      "resultSHA256": "8f82a666298f0167933508d7599c425d8b705cbd22201b8978401c2b6e9a0282",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "resultSHA256": "e27d93188bbc56e1d3e410688fb959c1d04984186fe338a49a0e626f4ccad7f8",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
         "cmd/qpot/main.go": {
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -697,7 +697,7 @@
           "sha256": "deb2df4156a128b8762937437dc1f6f4d918903e20a5768f994133fc5f1037ef"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/server/api_cleanup.go": {
           "sha256": "f30adc9b3c782d581ea29d303bb47e7d9c39150473f6ba62a560111c3ca7846c"
@@ -718,14 +718,14 @@
           "sha256": "c5dbc8276b246a9fb0502cf1e41791c6d81c44624c0fcf968c3fe77c55abb80a"
         },
         "internal/server/server.go": {
-          "sha256": "674329ae09d9b1448c843b1ff9f7191e7ce975d6763c470cb8991518ac66b5d7"
+          "sha256": "5b226ce6d6a43f672d54bf9a970036ef272fd7e0952d77ee057eb86d55b6d816"
         }
       },
       "uri": "internal/server/server.go"
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "218a70d81e1bbfa364efe71349b274ed0173fee5af5441dc791354b792f91086",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -733,10 +733,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -752,7 +752,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "b715debf92515c703d026156da72a55339ed35b123d57a451732af33f4b9dbcb",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -760,10 +760,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -779,7 +779,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "f4ddeec8f88b02e09d3505fd00aa25ce209c94ee11e75c2b49e475ffaae4fdbd",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -787,10 +787,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -803,7 +803,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "5b9817fb19d5083f147cc116bed68b08dd4985ff135b933d90566a4d49699303",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -811,10 +811,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -827,7 +827,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "3828e6f5e44bddfe961fc5b13188ac54d07fb79f6f9488102361e1d502ba8adc",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -835,10 +835,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -851,7 +851,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "598b8336278d136fcad03361cb7461a6aa85ec7d0c0009705807f2982e16dbf6",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -859,10 +859,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -875,7 +875,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "db04ee473979c1a16669946d581210b7da3745fc26e91d5b22e8555c6f0567c6",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -883,10 +883,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -899,7 +899,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "8fd1f50afb483d23056b695bea6d864ed98028ea5045d5346f7476a4117dd124",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -907,10 +907,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -926,7 +926,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "e831274696782303cfcfe278cd25d50d01ab59d941eded668794b46648b95d3a",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -934,10 +934,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -953,7 +953,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "55dcf5b31296741dbd9150903e3a4c19041c3a7d32c0d843427b2c3d1d251d12",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -961,10 +961,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -977,7 +977,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "f0b15bffc84a0afa747599aba824265c76662afe1fea01784c7cc23475b0fbdb",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -985,10 +985,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1001,7 +1001,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "c021bd6eff135807baf0287f1d5ed3491d18368510227f82f92b9c6f23116cf3",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1009,10 +1009,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1025,7 +1025,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "277830065e03c04c899b2761c9323984f2c2054747a0272c1184f0635965f455",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1033,10 +1033,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1049,7 +1049,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "c8d4ca7c1106f8e7e7589e34b4762dc2dc5c666c0a9b84d1260d6944663bad5e",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1057,10 +1057,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1073,7 +1073,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "5ba333c15e4aafec2ff1fdaeac8d82f18b92b49851cd7a7bed4cc21fafd531cf",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1081,10 +1081,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1102,7 +1102,7 @@
           "sha256": "26542243ad5ef13eb6770a215020311b7f09eb7fb18a3b18fbeb853c1284f12c"
         },
         "internal/hostsetup/errors.go": {
-          "sha256": "5af6fd5070da985334d55d80e5e293005338f3b0e6be12bd267aaceec7701e07"
+          "sha256": "639ddd1231ec02fa3c9c2920ed02348d8b32cd3bd4094d5b8e246f624692563d"
         },
         "internal/intelligence/classifier.go": {
           "sha256": "a8e6b5a9978368e555201deb861124509fb5be3cbe7c9c723b2447465f2fe044"
@@ -1121,7 +1121,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "80c96b3a6d78b80acc8eec1570e921679f9a012787b751f9d622fddd25cc27a5",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1129,10 +1129,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1150,7 +1150,7 @@
           "sha256": "26542243ad5ef13eb6770a215020311b7f09eb7fb18a3b18fbeb853c1284f12c"
         },
         "internal/hostsetup/errors.go": {
-          "sha256": "5af6fd5070da985334d55d80e5e293005338f3b0e6be12bd267aaceec7701e07"
+          "sha256": "639ddd1231ec02fa3c9c2920ed02348d8b32cd3bd4094d5b8e246f624692563d"
         },
         "internal/intelligence/classifier.go": {
           "sha256": "a8e6b5a9978368e555201deb861124509fb5be3cbe7c9c723b2447465f2fe044"
@@ -1169,7 +1169,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "6d093d0529614af622672d87aec009dc04f1414390ab974cf84ed6bda622fe05",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1177,10 +1177,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1199,7 +1199,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "e24aacd792369f332200fe83d41635990a9bb79adcca116a161c93026cdcbec9",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1207,10 +1207,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1229,7 +1229,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "149a069a981339450e34e7d15c1c672ef4f541862d86fd7d1eb07ae8d83f4b6f",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1237,10 +1237,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1259,7 +1259,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "f8d9e817d7953d1c902af98cebcde8645ba5de9127f48085e656a1ccbfceb190",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1267,10 +1267,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1289,7 +1289,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "06ecd4c42f065a45aa63931d237eedb76f5bf5b5606e97bf87208ef36fa14f9a",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1297,10 +1297,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1316,7 +1316,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "4ab67f836c4acc86951555eac858e31b1f89a8d5f36535db16633005cf120ca8",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1324,10 +1324,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1346,7 +1346,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "a115d1a4fccae5f6a29ae3f8b6b8cfba8694388eacfeceb600359935ab0c3473",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1354,10 +1354,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1373,7 +1373,7 @@
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys and literal messages: the host of the operator's own alerts.webhook_url from the instance's settings file, the transport error with its URL removed (withoutURL), the HTTP status and the name of a built-in rule. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned. The same pattern in fireWebhook (server.go) carries the same review.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys and literal messages: the host of the operator's own alerts.webhook_url from the instance's settings file, the transport error with its URL removed (withoutURL), the HTTP status and the name of a built-in rule. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned. The same pattern in fireWebhook (server.go) carries the same review.",
       "resultSHA256": "d6685e6e94d00d361f106ef44a407d6e129dd91742b42859063ab56245bff909",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1381,10 +1381,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1396,14 +1396,14 @@
           "sha256": "759be104a54d47ba7271be12abc6913ef95a6c58689ae421474add3d08990378"
         },
         "internal/server/server.go": {
-          "sha256": "674329ae09d9b1448c843b1ff9f7191e7ce975d6763c470cb8991518ac66b5d7"
+          "sha256": "5b226ce6d6a43f672d54bf9a970036ef272fd7e0952d77ee057eb86d55b6d816"
         }
       },
       "uri": "internal/server/behaviour.go"
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys and literal messages: the host of the operator's own alerts.webhook_url from the instance's settings file, the transport error with its URL removed (withoutURL), the HTTP status and the name of a built-in rule. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned. The same pattern in fireWebhook (server.go) carries the same review.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys and literal messages: the host of the operator's own alerts.webhook_url from the instance's settings file, the transport error with its URL removed (withoutURL), the HTTP status and the name of a built-in rule. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned. The same pattern in fireWebhook (server.go) carries the same review.",
       "resultSHA256": "d63c64e72911af19bb6f0b2d55bd8f5e1ed4770f6567ed0b0b10efbff9bc17c6",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1411,10 +1411,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1426,14 +1426,14 @@
           "sha256": "759be104a54d47ba7271be12abc6913ef95a6c58689ae421474add3d08990378"
         },
         "internal/server/server.go": {
-          "sha256": "674329ae09d9b1448c843b1ff9f7191e7ce975d6763c470cb8991518ac66b5d7"
+          "sha256": "5b226ce6d6a43f672d54bf9a970036ef272fd7e0952d77ee057eb86d55b6d816"
         }
       },
       "uri": "internal/server/behaviour.go"
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "d9b11954cb7a7e17a92c294543be2063b5655bea491375414cb5465472e5290b",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1441,10 +1441,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1456,7 +1456,7 @@
           "sha256": "deb2df4156a128b8762937437dc1f6f4d918903e20a5768f994133fc5f1037ef"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/server/api_cleanup.go": {
           "sha256": "f30adc9b3c782d581ea29d303bb47e7d9c39150473f6ba62a560111c3ca7846c"
@@ -1477,14 +1477,14 @@
           "sha256": "c5dbc8276b246a9fb0502cf1e41791c6d81c44624c0fcf968c3fe77c55abb80a"
         },
         "internal/server/server.go": {
-          "sha256": "674329ae09d9b1448c843b1ff9f7191e7ce975d6763c470cb8991518ac66b5d7"
+          "sha256": "5b226ce6d6a43f672d54bf9a970036ef272fd7e0952d77ee057eb86d55b6d816"
         }
       },
       "uri": "internal/server/server.go"
     },
     {
       "disposition": "false-positive",
-      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.11 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
+      "justification": "The reported data reaches structured slog attribute values, with constant attribute keys. Logging messages are literals, except sendInternalError whose production context callers all pass literals. QPot installs the standard JSONHandler; setup temporarily uses TextHandler. These handlers quote CR, LF and control characters, so arbitrary attribute values remain one record. Actual Go 1.26.12 controls preserve values and prevent forged records. Both handler configuration sources and this trace are pinned.",
       "resultSHA256": "5c73e1a7686963a85f935e47fa99bcb7fef3b186a79de9aa612e50dbd18cb8de",
       "ruleId": "go/log-injection",
       "sourceSHA256": {
@@ -1492,10 +1492,10 @@
           "sha256": "ca33aa0aab8c0f151a34bc7335f35ea44a4f40d3055c079072b2466ea0c9afbf"
         },
         "cmd/qpot/setup_flow.go": {
-          "sha256": "cf10afbe78685aef349c3af216a8f97a7e36f7539da727200331279bc21c8cd3"
+          "sha256": "29facc63dd067d6fe7d6547a76c01050a29f19645fb1eb8e4429bcc9c70aa585"
         },
         "go.mod": {
-          "sha256": "95ca34ba658e5abe933df5749bff4824dbbcd6412f862e993d894c6ba38fe93d"
+          "sha256": "f2bfe3fb9c2aa211321c856b46d1e858f049a2c306d00bfdd0afce9eba8eea2c"
         },
         "go.sum": {
           "sha256": "b047580f626e55257aa97061f49bc5e4bb5ed9f5cd20bcf032d577e10f14c828"
@@ -1507,7 +1507,7 @@
           "sha256": "deb2df4156a128b8762937437dc1f6f4d918903e20a5768f994133fc5f1037ef"
         },
         "internal/instance/manager.go": {
-          "sha256": "6c0d0e176145ef542bbb77951eb36ffc09fd7a393a6e1338cb0f789851dbb909"
+          "sha256": "095dde69b786d6cd52bdf068d73c52f56306fb64205795fe8d27044ad9d9fc5f"
         },
         "internal/server/api_cleanup.go": {
           "sha256": "f30adc9b3c782d581ea29d303bb47e7d9c39150473f6ba62a560111c3ca7846c"
@@ -1528,12 +1528,12 @@
           "sha256": "c5dbc8276b246a9fb0502cf1e41791c6d81c44624c0fcf968c3fe77c55abb80a"
         },
         "internal/server/server.go": {
-          "sha256": "674329ae09d9b1448c843b1ff9f7191e7ce975d6763c470cb8991518ac66b5d7"
+          "sha256": "5b226ce6d6a43f672d54bf9a970036ef272fd7e0952d77ee057eb86d55b6d816"
         }
       },
       "uri": "internal/server/server.go"
     }
   ],
-  "sourceCatalogSHA256": "6e0a43cf37f02a15fe5f1a9a969af181281882cc3027ae15ffe84c1b7542607b",
+  "sourceCatalogSHA256": "4cf678c3afd18076ac7be1b888a782868b0b15eebbd4adc6d44124900f7b0750",
   "version": 2
 }
