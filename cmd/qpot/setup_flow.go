@@ -27,13 +27,13 @@ import (
 // setupOptions are `qpot setup`'s flags. The *Set fields record whether a
 // flag was given: a given flag is an answer, so its question is not asked.
 type setupOptions struct {
-	instance, profile, honeypots, bind, country, database, outbound, dockerSource string
-	port                                                                          int
-	service, noGeoIP, yes, installDocker, dockerGroup, dryRun, noStart, verbose   bool
-	timeout, lockWait                                                             time.Duration
+	instance, profile, honeypots, bind, country, database, outbound, sandbox, dockerSource string
+	port                                                                                   int
+	service, noGeoIP, yes, installDocker, dockerGroup, dryRun, noStart, verbose            bool
+	timeout, lockWait                                                                      time.Duration
 
 	instanceSet, profileSet, honeypotsSet, bindSet, portSet, countrySet, geoipSet bool
-	databaseSet, outboundSet, serviceSet                                          bool
+	databaseSet, outboundSet, serviceSet, sandboxSet                              bool
 }
 
 // setupEnv is everything setup reads from or acts on, so tests can replace
@@ -62,6 +62,9 @@ type setupEnv struct {
 	// health waits for the instance to become healthy.
 	health func(ctx context.Context, cfg *config.Config, service bool, timeout time.Duration) []check
 	geoip  func(ctx context.Context, cfg *config.Config) error
+	// isolation checks that Docker has the runtime an instance's settings ask
+	// for, exactly as starting it does.
+	isolation func(ctx context.Context, cfg *config.Config) (security.RuntimeSelection, error)
 	// runtimes reports configured isolation before startup and observed isolation after it.
 	runtimes func(ctx context.Context, cfg *config.Config, started bool) string
 	// daemonWait bounds the wait for Docker to answer after starting it.
@@ -127,7 +130,14 @@ func runSetupSteps(ctx context.Context, env *setupEnv, opts setupOptions) *hosts
 	installer := &hostsetup.Installer{P: plat, R: env.runner, F: env.fetcher, LookPath: env.lookPath, Out: safe,
 		TempDir: env.tempDir, Source: opts.dockerSource, LockWait: opts.lockWait, DaemonWait: env.daemonWait,
 		RepoBase: env.repoBase}
-	if err := ensureDocker(ctx, env, ask, opts, installer, safe); err != nil {
+	docker, err := ensureDocker(ctx, env, ask, opts, installer, safe)
+	if err != nil {
+		return err
+	}
+
+	// 3. Isolation: a Docker that cannot run the honeypots as asked is found
+	// here, while there is nothing to undo.
+	if err := settleIsolation(ctx, env, ask, opts, docker, &a, cfg); err != nil {
 		return err
 	}
 	if opts.dryRun {
@@ -135,12 +145,12 @@ func runSetupSteps(ctx context.Context, env *setupEnv, opts setupOptions) *hosts
 		return nil
 	}
 
-	// 3. Memory and disk.
+	// 4. Memory and disk.
 	if err := checkResources(env); err != nil {
 		return err
 	}
 
-	// 4. The instance.
+	// 5. The instance.
 	if !existing {
 		env.say("\nCreating instance %q...", termSafe(a.Instance))
 		c, _, cerr := createInstanceWith(ctx, a.Instance, func(c *config.Config) { applyAnswers(c, a) }, false)
@@ -152,7 +162,7 @@ func runSetupSteps(ctx context.Context, env *setupEnv, opts setupOptions) *hosts
 		env.say("[OK] Created instance %q with honeypots: %s", termSafe(a.Instance), termSafe(strings.Join(a.Honeypots, ", ")))
 	}
 
-	// 5. GeoIP (optional: a failure is only a warning).
+	// 6. GeoIP (optional: a failure is only a warning).
 	geoAdded := false
 	if a.GeoIP && cfg.Collector.GeoIPDBPath == "" {
 		env.say("Downloading the free DB-IP country database (for countries and the attack map)...")
@@ -181,7 +191,7 @@ func runSetupSteps(ctx context.Context, env *setupEnv, opts setupOptions) *hosts
 		}
 	}
 
-	// 6. Ports.
+	// 7. Ports.
 	if err := checkSetupPorts(ctx, env.stdout, cfg, a.Service); err != nil {
 		return err
 	}
@@ -195,7 +205,7 @@ func runSetupSteps(ctx context.Context, env *setupEnv, opts setupOptions) *hosts
 		return nil
 	}
 
-	// 7. Start and check.
+	// 8. Start and check.
 	env.say("\nStarting QPot (the first start downloads the container images; this can take a few minutes)...")
 	unit, serr := env.start(ctx, cfg, a.Service)
 	if serr != nil {
@@ -342,6 +352,13 @@ func checkSetupFlags(o *setupOptions) *hostsetup.Error {
 			return err
 		}
 	}
+	if o.sandboxSet {
+		mode, err := parseSandboxAnswer(o.sandbox)
+		if err != nil {
+			return err
+		}
+		o.sandbox = mode
+	}
 	src, err := parseDockerSource(firstNonEmptyStr(o.dockerSource, "auto"))
 	if err != nil {
 		return err
@@ -467,6 +484,9 @@ func settleAnswers(ctx context.Context, env *setupEnv, ask *prompter, o setupOpt
 	if o.outboundSet {
 		a.Outbound, _ = parseOutboundAnswer(o.outbound)
 	}
+	if o.sandboxSet {
+		a.Sandbox = o.sandbox
+	}
 	if o.serviceSet {
 		a.Service = o.service
 	}
@@ -523,6 +543,7 @@ func printAnswers(env *setupEnv, a setupAnswers) {
 	env.say("  Web UI address:    %s", termSafe(net.JoinHostPort(a.Bind, strconv.Itoa(a.Port))))
 	env.say("  Database:          %s", termSafe(a.Database))
 	env.say("  Honeypot outbound: %s", outbound)
+	env.say("  Isolation:         %s", sandboxAnswerText(a.Sandbox))
 	env.say("  Attack map place:  %s", termSafe(country))
 	env.say("  Country database:  %s", yesNo(a.GeoIP))
 	env.say("  Start at boot:     %s", yesNo(a.Service))
@@ -739,8 +760,8 @@ func settleWebPort(env *setupEnv, ask *prompter, a *setupAnswers, chosen bool) *
 }
 
 // ensureDocker detects Docker and, with consent, installs, updates or starts
-// it and gives the user access to it.
-func ensureDocker(ctx context.Context, env *setupEnv, ask *prompter, o setupOptions, in *hostsetup.Installer, safe *termSafeWriter) *hostsetup.Error {
+// it and gives the user access to it. It returns the Docker it left behind.
+func ensureDocker(ctx context.Context, env *setupEnv, ask *prompter, o setupOptions, in *hostsetup.Installer, safe *termSafeWriter) (hostsetup.DockerState, *hostsetup.Error) {
 	env.say("\nChecking Docker...")
 	st := hostsetup.DetectDocker(ctx, env.runner, env.lookPath)
 	reportDocker(env, st)
@@ -748,7 +769,7 @@ func ensureDocker(ctx context.Context, env *setupEnv, ask *prompter, o setupOpti
 	if need.Any() {
 		plan, err := in.Plan(ctx, need)
 		if err != nil {
-			return err
+			return st, err
 		}
 		env.say("")
 		in.Describe(safe, plan)
@@ -757,24 +778,24 @@ func ensureDocker(ctx context.Context, env *setupEnv, ask *prompter, o setupOpti
 			if !o.installDocker {
 				env.say("\n(To let setup run these, use --install-docker or answer yes in a terminal.)")
 			}
-			return nil
+			return st, nil
 		}
 		if err := consent(ask, o.installDocker, plan, need); err != nil {
-			return err
+			return st, err
 		}
 		if plan.Root {
 			if err := in.EnsureRoot(ctx, ask != nil); err != nil {
-				return err
+				return st, err
 			}
 		}
 		env.say("")
 		if err := in.Execute(ctx, plan); err != nil {
-			return err
+			return st, err
 		}
 		safe.Flush()
 		st = hostsetup.DetectDocker(ctx, env.runner, env.lookPath)
 		if err := verifyDocker(st); err != nil {
-			return err
+			return st, err
 		}
 		if st.PermissionDenied {
 			env.say("[OK] Docker is installed and running (Compose %s)", st.ComposeVersion)
@@ -783,9 +804,9 @@ func ensureDocker(ctx context.Context, env *setupEnv, ask *prompter, o setupOpti
 		}
 	}
 	if st.PermissionDenied && in.P.GOOS == "linux" && in.P.EUID != 0 {
-		return grantDockerAccess(ctx, env, ask, o, in, safe)
+		return st, grantDockerAccess(ctx, env, ask, o, in, safe)
 	}
-	return nil
+	return st, nil
 }
 
 func reportDocker(env *setupEnv, st hostsetup.DockerState) {
@@ -1143,6 +1164,7 @@ func newSetupEnv(cmd interface {
 		goos: runtime.GOOS, goarch: runtime.GOARCH, root: "/", euid: geteuid(), user: u,
 		lookPath: exec.LookPath, addrs: localAddrs, memBytes: totalMemoryBytes,
 		freeBytes: hostsetup.FreeBytes, geoip: provisionGeoIP, start: realStart, health: realHealth,
+		isolation: instance.CheckSandbox,
 	}
 	env.tempDir = tmp
 	cleanup := []func(){func() { _ = os.RemoveAll(tmp) }}

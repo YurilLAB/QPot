@@ -531,7 +531,7 @@ Exit status 0 means success; 1 is a usage error (an unknown flag).
 **The requested container isolation could not be verified.**
 
 - Why: Docker is unreachable, its runtime report is invalid, or the requested gVisor or Kata runtime is not registered with the selected daemon.
-- Fix: Restore Docker access and install/register the requested runtime on that Docker host. Inspect docker info and retry. For reviewed non-executing emulators only, security.sandbox_fallback: docker explicitly permits standard containers; executing and unreviewed honeypots require the requested runtime.
+- Fix: Restore Docker access and install/register the requested runtime on that Docker host. Inspect docker info and retry. Docker Desktop has no gVisor or Kata: there, or to go on without them, accept standard containers, which isolate less, with qpot setup --sandbox none (for another instance add -i <instance>) or security.sandbox_mode: none in qpot config. For reviewed non-executing emulators only, security.sandbox_fallback: docker explicitly permits standard containers; executing and unreviewed honeypots require the requested runtime.
 
 ### QP-DOCKER-012
 

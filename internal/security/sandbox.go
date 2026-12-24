@@ -4,6 +4,7 @@ package security
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -50,6 +51,11 @@ func warnOnce(msg string) {
 	}
 	fmt.Fprint(w, msg)
 }
+
+// ErrRuntimeNotRegistered marks the one isolation failure an operator can
+// answer with a choice: Docker answered, and does not have the requested
+// runtime. An unreachable daemon or an unreadable report never carries it.
+var ErrRuntimeNotRegistered = errors.New("the requested container runtime is not registered with Docker")
 
 // SandboxType represents the type of sandbox to use
 type SandboxType string
@@ -159,9 +165,11 @@ func (sb *Sandbox) ResolveForStart(ctx context.Context, highInteraction bool) (R
 		return selection, nil
 	}
 	if highInteraction || sb.fallbackPolicy() != "docker" {
-		return RuntimeSelection{}, hostsetup.E("QP-DOCKER-011").
+		missing := hostsetup.E("QP-DOCKER-011").
 			WithWhy("security.sandbox_mode is %s, but this Docker daemon has no %q runtime (it has %s).", selection.Requested, selection.Runtime, runtimeNames(runtimes)).
 			WithFix("%s", unregisteredRuntimeFix(selection.Requested, sb.fallbackPolicy() == "docker"))
+		missing.Err = ErrRuntimeNotRegistered // the Why above says it all: no details
+		return RuntimeSelection{}, missing
 	}
 	selection.Effective, selection.Runtime, selection.Fallback = SandboxNone, "", true
 	warnOnce(fmt.Sprintf("Warning: %s is unavailable; explicit sandbox_fallback=docker selects standard Docker isolation\n", selection.Requested))
@@ -197,7 +205,7 @@ func unregisteredRuntimeFix(mode SandboxType, fallbackSet bool) string {
 	if fallbackSet {
 		fallback = "security.sandbox_fallback: docker is set, but it applies only when every enabled honeypot is cowrie, conpot or refrigeration; disable the others or install the runtime."
 	}
-	return install + " Docker Desktop (Windows, macOS) cannot run gVisor or Kata: there, set security.sandbox_mode: none in the instance config (qpot config) to accept standard containers, which isolate less. " + fallback
+	return install + " Docker Desktop (Windows, macOS) cannot run gVisor or Kata: there, set security.sandbox_mode: none in the instance config (qpot config), or run qpot setup --sandbox none, to accept standard containers, which isolate less. " + fallback
 }
 
 // ValidateSelection verifies that a resolved selection belongs to this policy.
@@ -244,16 +252,16 @@ func (sb *Sandbox) ValidateHost() error {
 		{"Cgroup v2", sb.checkCgroupV2},
 	}
 
-	var errors []string
+	var failed []string
 	for _, check := range checks {
 		if err := check.fn(); err != nil {
-			errors = append(errors, fmt.Sprintf("%s: %v", check.name, err))
+			failed = append(failed, fmt.Sprintf("%s: %v", check.name, err))
 		}
 	}
 
-	if len(errors) > 0 {
+	if len(failed) > 0 {
 		return fmt.Errorf("host validation failed:\n  - %s",
-			strings.Join(errors, "\n  - "))
+			strings.Join(failed, "\n  - "))
 	}
 
 	return nil

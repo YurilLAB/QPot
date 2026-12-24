@@ -57,6 +57,14 @@ func resolveSandbox(ctx context.Context, cfg *config.Config, targets ...string) 
 	return sb.ResolveForStart(ctx, requiresStrongSandbox(cfg, targets...))
 }
 
+// CheckSandbox reports whether this Docker can run the instance's honeypots
+// with the isolation its settings ask for. It is the check Start makes before
+// anything else, so setup and doctor can report the refusal in advance; it
+// changes nothing. security.ErrRuntimeNotRegistered marks a missing runtime.
+func CheckSandbox(ctx context.Context, cfg *config.Config) (security.RuntimeSelection, error) {
+	return resolveSandbox(ctx, cfg)
+}
+
 func sandboxServices(cfg *config.Config, manager *Manager) []string {
 	seen := map[string]bool{}
 	for _, name := range cfg.GetEnabledHoneypots() {

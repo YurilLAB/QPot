@@ -153,6 +153,11 @@ func TestResolveRuntimeRequiresDaemonRegistrationAndExplicitFallback(t *testing.
 				if tc.probeErr != nil && !errors.Is(err, tc.probeErr) {
 					t.Fatal("daemon failure cause was lost")
 				}
+				// Setup offers weaker isolation on this mark alone, so it
+				// needs a daemon that answered.
+				if answered := len(tc.runtimes) > 0; errors.Is(err, ErrRuntimeNotRegistered) != answered {
+					t.Fatalf("marked as an unregistered runtime: %v, daemon answered: %v", !answered, answered)
+				}
 				return
 			}
 			if err != nil || selection.Runtime != tc.wantRuntime || selection.Fallback != tc.wantFallback {

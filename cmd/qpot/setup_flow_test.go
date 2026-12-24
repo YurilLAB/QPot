@@ -33,6 +33,7 @@ type fakeDocker struct {
 	running   bool
 	denied    bool
 	compose   bool
+	desktop   bool
 	calls     []string
 	euid      int
 }
@@ -62,6 +63,9 @@ func (f *fakeDocker) Run(ctx context.Context, c hostsetup.Command) hostsetup.Res
 		case strings.Contains(strings.Join(a, " "), "Runtimes"):
 			return ok(`{"io.containerd.runc.v2":{},"runc":{}}`)
 		case strings.Contains(strings.Join(a, " "), "ServerVersion"):
+			if f.desktop {
+				return ok("27.3.1|/var/lib/docker|Docker Desktop\n")
+			}
 			return ok("27.3.1|/var/lib/docker|Ubuntu 24.04 LTS\n")
 		}
 		return ok("/var/lib/docker\n")
@@ -148,6 +152,7 @@ func testEnv(t *testing.T, d *fakeDocker, stdin string, tty bool) (*setupEnv, *b
 		},
 		geoip:      func(ctx context.Context, cfg *config.Config) error { return errors.New("offline") },
 		runtimes:   func(context.Context, *config.Config, bool) string { return "standard Docker containers" },
+		isolation:  dockerHas("runc", "runsc"),
 		daemonWait: time.Second,
 	}
 	return env, out, &started

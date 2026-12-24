@@ -253,12 +253,16 @@ uses the flags and defaults instead.
      needed - only after showing the exact commands and getting your yes
      (or --install-docker); on Linux from Docker's signed repository, with
      the signing key's fingerprint checked
-  3. checks memory, disk space and the ports QPot needs
-  4. creates the instance and downloads the free DB-IP Lite country database
+  3. checks that Docker can isolate the honeypots with gVisor, the default.
+     Where it cannot (Docker Desktop, or gVisor is not installed), nothing is
+     created until you choose: install gVisor, or accept standard Docker
+     containers, which isolate less (--sandbox none)
+  4. checks memory, disk space and the ports QPot needs
+  5. creates the instance and downloads the free DB-IP Lite country database
      (--no-geoip skips it)
-  5. starts the containers and the control plane (web UI, intelligence), or
+  6. starts the containers and the control plane (web UI, intelligence), or
      installs a systemd service (--service)
-  6. waits until everything is healthy and prints where the web UI is, how
+  7. waits until everything is healthy and prints where the web UI is, how
      to log in and what to do next
 
 Setup can be run again at any time: it checks what is already done and
@@ -270,6 +274,7 @@ Secure defaults are kept: the web UI listens on 127.0.0.1 with QPot ID auth
 and the database only on 127.0.0.1 with a random password.`,
 		Example: `  qpot setup                                   # guided, in a terminal
   qpot setup --yes                             # no questions, defaults
+  qpot setup --yes --sandbox none              # ... on Docker Desktop: no gVisor there
   qpot setup --yes --install-docker --docker-group --profile standard
   qpot setup -i sensor1 --profile hifi --service
   qpot setup --honeypots cowrie,dionaea --port 8081
@@ -280,7 +285,7 @@ and the database only on 127.0.0.1 with a random password.`,
 			o.instanceSet, o.profileSet, o.honeypotsSet = f.Changed("instance"), f.Changed("profile"), f.Changed("honeypots")
 			o.bindSet, o.portSet, o.countrySet = f.Changed("bind"), f.Changed("port"), f.Changed("country")
 			o.geoipSet, o.databaseSet, o.outboundSet = f.Changed("no-geoip"), f.Changed("database"), f.Changed("outbound")
-			o.serviceSet = f.Changed("service")
+			o.serviceSet, o.sandboxSet = f.Changed("service"), f.Changed("sandbox")
 			env, cleanup, eerr := newSetupEnv(cmd, o.verbose)
 			if eerr != nil {
 				return finishCoded(cmd.ErrOrStderr(), eerr)
@@ -298,6 +303,7 @@ and the database only on 127.0.0.1 with a random password.`,
 	f.IntVar(&o.port, "port", 8080, "web UI port for a new instance (the next free one if the default is taken)")
 	f.StringVar(&o.database, "database", "clickhouse", "event database for a new instance: clickhouse or timescaledb")
 	f.StringVar(&o.outbound, "outbound", "allow", "honeypot connections to the internet for a new instance: allow or block (private networks are always blocked)")
+	f.StringVar(&o.sandbox, "sandbox", "gvisor", "container isolation: gvisor, kata, or none for standard Docker containers, which isolate less (an existing instance only changes when Docker lacks the runtime it asks for)")
 	f.BoolVar(&o.service, "service", false, "install and start a systemd service (Linux) so QPot survives reboots")
 	f.BoolVar(&o.noStart, "no-start", false, "set up and create the instance, but do not start it")
 	f.BoolVar(&o.noGeoIP, "no-geoip", false, "do not download the DB-IP Lite country database")

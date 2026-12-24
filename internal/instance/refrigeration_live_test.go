@@ -98,7 +98,7 @@ func TestRefrigerationLiveProfiles(t *testing.T) {
 	managementPort := listener.Addr().(*net.TCPAddr).Port
 	listener.Close()
 	ctx, cancel = context.WithTimeout(context.Background(), 2*time.Minute)
-	setup := exec.CommandContext(ctx, executable, "setup", "--yes", "--profile", "refrigeration", "--no-start", "--no-geoip", "--instance", name, "--bind", "127.0.0.1", "--port", strconv.Itoa(managementPort))
+	setup := exec.CommandContext(ctx, executable, "setup", "--yes", "--profile", "refrigeration", "--sandbox", "none", "--no-start", "--no-geoip", "--instance", name, "--bind", "127.0.0.1", "--port", strconv.Itoa(managementPort))
 	setup.Dir = filepath.Join(work, "outside-checkout")
 	if err := os.Mkdir(setup.Dir, 0700); err != nil {
 		cancel()

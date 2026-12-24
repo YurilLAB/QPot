@@ -129,6 +129,12 @@ nothing and uses the flags and defaults. Every question has a flag. The
 settings flags only apply when the instance is new; an existing instance keeps
 its settings (change them with `qpot config`).
 
+Before it creates or starts anything, setup checks that Docker can run the
+isolation asked for: gVisor unless you say otherwise. If it cannot, setup asks
+what to do in a terminal, and stops with QP-DOCKER-011 (exit status 15)
+otherwise. It never lowers the isolation by itself; see
+[installation.md](installation.md#container-isolation-gvisor).
+
 | Flag | Default | Description |
 |------|---------|-------------|
 | `-i, --instance string` | `default` | Instance name. |
@@ -138,6 +144,7 @@ its settings (change them with `qpot config`).
 | `--port int` | `8080` | Web UI port (the next free one if the default is taken; a chosen port that is taken is an error). |
 | `--database string` | `clickhouse` | Event database: `clickhouse` or `timescaledb`. |
 | `--outbound string` | `allow` | Honeypot connections to the internet: `allow` or `block` (private networks are always blocked). |
+| `--sandbox string` | `gvisor` | Container isolation: `gvisor`, `kata`, or `none` for standard Docker containers, which isolate less. An existing instance changes only to `none`, and only when Docker lacks the runtime it asks for. |
 | `--country string` | time zone | Two-letter country of this sensor, where the attack map draws it. |
 | `--no-geoip` | `false` | Do not download the DB-IP Lite country database. |
 | `--service` | `false` | Install and start a systemd service (Linux). |

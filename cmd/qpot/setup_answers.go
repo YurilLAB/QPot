@@ -28,6 +28,7 @@ type setupAnswers struct {
 	GeoIP     bool     `json:"geoip"`
 	Database  string   `json:"database"`
 	Outbound  string   `json:"outbound"` // allow or block
+	Sandbox   string   `json:"sandbox"`  // gvisor, kata or none (security.sandbox_mode)
 	Service   bool     `json:"service"`
 }
 
@@ -42,6 +43,7 @@ func defaultAnswers() setupAnswers {
 		GeoIP:     true,
 		Database:  "clickhouse",
 		Outbound:  "allow",
+		Sandbox:   "gvisor",
 	}
 }
 
@@ -213,6 +215,16 @@ func parseOutboundAnswer(s string) (string, *hostsetup.Error) {
 		WithFix("Use --outbound allow (honeypots may download what attackers fetch; your own network stays blocked) or --outbound block.")
 }
 
+// parseSandboxAnswer checks a container isolation (security.sandbox_mode).
+func parseSandboxAnswer(s string) (string, *hostsetup.Error) {
+	switch v := strings.ToLower(strings.TrimSpace(s)); v {
+	case "gvisor", "kata", "none":
+		return v, nil
+	}
+	return "", hostsetup.E("QP-INPUT-012").WithWhy("%q is not gvisor, kata or none.", truncRunes(s, 30)).
+		WithFix("Use --sandbox gvisor (the default), --sandbox kata, or --sandbox none for standard Docker containers, which isolate less.")
+}
+
 func parseDockerSource(s string) (string, *hostsetup.Error) {
 	switch v := strings.ToLower(strings.TrimSpace(s)); v {
 	case "auto", "docker", "distro":
@@ -267,6 +279,9 @@ func applyAnswers(cfg *config.Config, a setupAnswers) {
 		cfg.Database.Type = a.Database
 	}
 	cfg.Security.NetworkIsolation.BlockOutbound = a.Outbound == "block"
+	if a.Sandbox != "" {
+		cfg.Security.SandboxMode = a.Sandbox
+	}
 	if a.Country != "" {
 		cfg.AttackMap.Country = a.Country
 	}
@@ -338,6 +353,12 @@ func loadSetupState() (setupAnswers, bool) {
 		return setupAnswers{}, false
 	}
 	if _, err := parseOutboundAnswer(a.Outbound); err != nil {
+		return setupAnswers{}, false
+	}
+	if a.Sandbox == "" { // saved by a version that did not ask
+		a.Sandbox = defaultAnswers().Sandbox
+	}
+	if _, err := parseSandboxAnswer(a.Sandbox); err != nil {
 		return setupAnswers{}, false
 	}
 	return a, true
