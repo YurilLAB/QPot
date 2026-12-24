@@ -66,8 +66,9 @@ Compose file and recreates only the containers that changed.
 **Honeypots.** Each enabled honeypot runs from T-Pot's upstream image. Every
 honeypot gets its own Docker bridge network with a subnet of its own, drops all
 Linux capabilities except the few it needs, runs with a read-only root
-filesystem, and has CPU, memory and process limits. When gVisor or Kata
-Containers is installed, honeypots run inside it.
+filesystem, and has CPU, memory and process limits. Honeypots run inside gVisor
+by default; Kata Containers, or standard Docker containers, are a setting
+([security.md](security.md#container-isolation-policy)).
 
 QPot never rebuilds the images. Where an image needs to behave differently, for
 example Cowrie's shell commands, QPot mounts corrected source files read-only

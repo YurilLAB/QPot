@@ -181,10 +181,13 @@ a requested runtime does not prevent stopping or inspecting an instance.
 
 Docker Desktop on Windows and macOS has only Docker's standard runtime, so
 the default policy refuses to start there (QP-DOCKER-011, which names the
-runtimes the daemon has). To run on Docker Desktop, set `sandbox_mode: none`
-in the instance config (`qpot config`), or, with only cowrie, conpot and
-refrigeration enabled, `sandbox_fallback: docker`. For gVisor, run QPot
-against a Linux Docker host and register it there with `sudo runsc install`.
+runtimes the daemon has). `qpot setup` makes the same check before it creates
+an instance, and `qpot doctor` reports it for a stopped one. To run on Docker
+Desktop, choose standard containers in setup (`--sandbox none`), set
+`sandbox_mode: none` in the instance config (`qpot config`), or, with only
+cowrie, conpot and refrigeration enabled, set `sandbox_fallback: docker`. For
+gVisor, run QPot against a Linux Docker host and
+[install it there](installation.md#container-isolation-gvisor).
 
 Changing the configured runtime requires recreating containers. Restarting
 existing containers cannot change their runtime. `qpot doctor` and the doctor

@@ -95,6 +95,7 @@ brings T-Pot's web interface with a dashboard for all of it.
 | Memory | 2 GiB or more (1 GiB minimum) |
 | Disk | 5 GiB or more free |
 | Docker | Docker Engine with the Compose plugin. `qpot setup` can install it for you. |
+| Isolation | [gVisor](https://gvisor.dev/docs/user_guide/install/), registered with Docker. It is the default, and setup does not install it. Without it, setup lets you accept standard Docker containers, which isolate less. |
 
 For a sensor exposed to the internet, use a dedicated Linux host or VM. More
 detail is in [installation.md](doc/installation.md#requirements).
@@ -118,6 +119,18 @@ default, and prints how to reach the web UI when everything is healthy.
 ```bash
 qpot setup
 ```
+
+QPot runs honeypots inside gVisor, a barrier between an attacker who breaks out
+of a honeypot and your computer's kernel. If your Docker does not have it,
+setup says so before it creates anything, and you choose:
+
+- **On Linux**, [install gVisor](doc/installation.md#container-isolation-gvisor)
+  and run setup again. Do this for a sensor on the internet.
+- **On Docker Desktop (Windows, macOS)**, gVisor is not available. Accept
+  standard Docker containers, which isolate less, when setup asks, or with
+  `qpot setup --sandbox none`. That is fine for trying QPot out. For collecting,
+  use a Linux host: on Docker Desktop every visitor also appears under Docker's
+  own address.
 
 Then open `http://127.0.0.1:8080` and sign in with the QPot ID that `qpot id`
 prints. From another computer, use an SSH tunnel:
