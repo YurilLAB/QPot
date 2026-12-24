@@ -1173,20 +1173,18 @@ func (s *Server) handleHoneypots(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleStats returns statistics
+// handleStats returns the last 24 hours in numbers. Without the database it
+// answers with an error: zeros would read as "no attacks".
 func (s *Server) handleStats(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-
-	var stats *database.Stats
-	if s.db() != nil {
-		since := time.Now().Add(-24 * time.Hour)
-		var err error
-		stats, err = s.db().GetStats(ctx, since)
-		if err != nil {
-			stats = &database.Stats{}
-		}
-	} else {
-		stats = &database.Stats{}
+	db := s.db()
+	if db == nil {
+		s.sendAPIError(w, http.StatusServiceUnavailable, "QP-INST-005", "The database is not available.")
+		return
+	}
+	stats, err := db.GetStats(r.Context(), time.Now().Add(-24*time.Hour))
+	if err != nil {
+		s.sendInternalError(w, "get stats failed", err)
+		return
 	}
 
 	response := map[string]interface{}{

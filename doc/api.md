@@ -417,6 +417,9 @@ The last 24 hours:
  "top_countries": [{"country": "CN", "count": 3120}], "top_honeypots": [{"honeypot": "cowrie", "count": 9001}]}
 ```
 
+`503 QP-INST-005` when the database is not available, so zeros always mean
+that nothing was recorded.
+
 ### GET /api/pulse
 
 `?range=24h` (default), `1h` or `1m`: the landing page's timeline, already
