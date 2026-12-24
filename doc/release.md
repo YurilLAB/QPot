@@ -241,13 +241,19 @@ repository, gave the published `SHA256SUMS` exactly, and so did 1.1.3 on
 ## Cutting a release
 
 1. Set the version in `scripts/install.sh`, `scripts/install.ps1`
-   (`QPOT_VERSION`) and the `Makefile` (`VERSION`).
+   (`QPOT_VERSION`) and the `Makefile` (`VERSION`), and write
+   `doc/release-notes/<version>.md`. Push this only when steps 2 and 3 are
+   done: the public install commands read the installers from `main`, so
+   until step 4 has published the release they find none for the new version
+   and try to build the pinned commit from source instead.
 2. Run the whole CI locally (`scripts/ci-local.sh`) and the HiFi gate
    (`scripts/test-hifi.sh`).
 3. Run the upgrade and rollback rehearsal and a failure soak of at least a
    few hours ([reliability.md](reliability.md)); record both.
 4. Tag `v<version>` on a commit whose CI, image and CodeQL workflows are
    green, and push the tag. `.github/workflows/release.yml` refuses a tag
-   that does not match step 1, builds, attests, verifies and publishes.
+   that does not match step 1, builds, attests, verifies and publishes. Then
+   set the notes: `gh release edit v<version> --notes-file
+   doc/release-notes/<version>.md`.
 5. Rebuild the tag on another machine and compare `SHA256SUMS`, as above.
 6. Set `QPOT_SOURCE_COMMIT_PINNED` in both installers to the tag's commit.

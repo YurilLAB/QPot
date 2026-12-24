@@ -14,6 +14,7 @@ measured, and where the promise ends.
 - [The HiFi capture soak](#the-hifi-capture-soak)
 - [Restore rehearsal](#restore-rehearsal)
 - [The 1.1.2 release run](#the-112-release-run)
+- [The 1.1.4 release run](#the-114-release-run)
 - [The 1.1.3 release run](#the-113-release-run)
 - [Upgrade and rollback rehearsal](#upgrade-and-rollback-rehearsal)
 - [Third round: a disk that fills at once, long HiFi outages, a large database](#third-round-a-disk-that-fills-at-once-long-hifi-outages-a-large-database)
@@ -62,8 +63,9 @@ The test fails if any connection is stored twice, if intelligence counts
 anything twice, if the instance does not recover from a fault within 15
 minutes, if a fault that leaves the honeypot running loses an accepted
 connection, if a second copy of any event is left in the database, if the
-database refused any query for lack of memory, or if the honeypot kept
-taking connections while the disk was below the guard's floor.
+database refused any query for lack of memory, if the honeypot kept
+taking connections while the disk was below the guard's floor, or if the
+second worker of `worker-takeover` never took the lease.
 
 ## The faults
 
@@ -685,6 +687,85 @@ connections before the upgrade and 40 after:
 | Events stored / classified / distinct IDs | 120 / 0 (the worker had not run yet) | 240 / 240 / 240 |
 | Connections made after the upgrade, classified | | 40 of 40 |
 | Tagging mutations | | 0 |
+
+### From 1.1.3 to 1.1.4
+
+2026-12-24, same host, 1.1.3 built from its tag and the tree that was
+tagged 1.1.4, both with Go 1.26.12 and both run by an ordinary user in the
+`docker` group. The same procedure. Docker had no way to a registry, so
+both versions ran on the images already on the host.
+
+| Stage | Check | Result |
+|---|---|---|
+| 1.1.3 | 60 connections stored once | 60, 0 duplicates |
+| | scanner banners stored and tagged `nmap` | 5 of 5 |
+| Upgrade | the instance's isolation setting | kept |
+| | connections across the upgrade stored once | 120, 0 duplicates |
+| | scanner banners stored and tagged `nmap` | 10 of 10 |
+| | generated files, container environments, mounts, logs and log backups carrying the QPot ID | 0 |
+| | `qpot doctor` | passed, with two warnings that belong to the host (no swap limits; the test's own connections arrive from Docker's address) |
+| Refusals | no login on `0.0.0.0`: `qpot up` and `qpot serve` | refused with QP-WEB-005, no container started |
+| | egress guard off with dionaea enabled: `qpot up` | refused with QP-INST-015, no container started |
+| | connections after the refusals and a restart stored once | 150, 0 duplicates |
+| Rollback | database after restoring the backup under 1.1.3 | the 60 connections it held, 0 duplicates |
+| | 1.1.3 collects again | 90, 0 duplicates |
+
+## The 1.1.4 release run
+
+2026-12-24, 19:22 to 20:26, the tree that was tagged 1.1.4, built with Go
+1.26.12. Every fault once, the three database faults twice, 5 connections a
+second, each fault held for 90 seconds with two minutes between. The
+instance was on a 4 GB ext4 filesystem of its own.
+
+| Connections | Count |
+|---|---|
+| sent | 23,325 |
+| accepted by the honeypot | 21,994 |
+| refused (honeypot closed or restarting) | 1,331 |
+| stored, distinct | 21,994 |
+| **lost** | **0** |
+| **stored twice** | **0** |
+
+Collection delay: median 0.2 s, 99th percentile 84.4 s, longest 109.5 s.
+
+| Fault | Recovery (s) | Accepted during | Refused during | Lost | Stored twice |
+|---|---|---|---|---|---|
+| database-stop | 12, 13 | 583, 591 | 0 | 0 | 0 |
+| database-kill | 20, 16 | 573, 554 | 0 | 0 | 0 |
+| database-freeze | 6, 15 | 498, 540 | 0 | 0 | 0 |
+| collector-kill | 4 | 491 | 0 | 0 | 0 |
+| collector-recreate | 2 | 487 | 0 | 0 | 0 |
+| network-partition | 10 | 517 | 0 | 0 | 0 |
+| honeypot-kill | 6 | 175 | 294 | 0 | 0 |
+| honeypot-restart | 8 | 53 | 37 | 0 | 0 |
+| control-plane-kill | 20 | 575 | 0 | 0 | 0 |
+| worker-takeover (see below) | 2 | 501 | 0 | 0 | 0 |
+| collector-amnesia | 10 | 532 | 0 | 0 | 0 |
+| disk-low | 18 | 80 | 497 | 0 | 0 |
+| disk-full | 35 | 156 | 503 | 0 | 0 |
+| traffic-burst (10 times the rate) | 6 | 4,542 | 0 | 0 | 0 |
+
+449 of 449 indicators found, none counted twice, no second copy of any event
+left (the worker removed 37,044), no event left unclassified, no query
+refused for lack of memory.
+
+**No takeover had been tested.** In every run up to and including this one,
+the second worker of `worker-takeover` asked for the lease once, in the
+first seconds, while the frozen control plane still held it, was refused and
+gave up. Those rows show a control plane frozen past its lease and nothing
+more. The second worker now asks again every five seconds, as `qpot serve`
+does, and the soak fails if it never gets the lease. With that, the fault was
+run twice the same evening on the same program:
+
+| | First | Second |
+|---|---|---|
+| The second worker had the lease after | 31 s | 31 s |
+| The first, resumed while the second held it | lost its lease (QP-INTEL-007), was refused a new one (QP-INTEL-004) | the same |
+| One worker again after the second left | 10 s | 10 s |
+| Connections accepted during the fault, lost, stored twice | 540, 0, 0 | 541, 0, 0 |
+
+All 1,951 connections of that run were stored once, and 48 of 48 indicators
+were found, none counted twice.
 
 ## The 1.1.3 release run
 

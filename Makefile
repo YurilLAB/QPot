@@ -1,6 +1,6 @@
 # QPot Makefile
 
-VERSION ?= 1.1.3
+VERSION ?= 1.1.4
 BINARY = qpot
 MAIN_PACKAGE = ./cmd/qpot
 
