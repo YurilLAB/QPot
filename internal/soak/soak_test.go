@@ -20,6 +20,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
@@ -643,6 +644,7 @@ func (h *harness) faults() []fault {
 	internalNet := h.opt.instance + "_qpot_internal"
 	var rival context.CancelFunc
 	var rivalDone chan struct{}
+	var rivalOwned atomic.Bool
 	var stopped int
 	var filler string
 	needFill := func() string {
@@ -708,9 +710,10 @@ func (h *harness) faults() []fault {
 				// folder) working on the same database.
 				rctx, cancel := context.WithCancel(context.Background())
 				rival, rivalDone = cancel, make(chan struct{})
+				rivalOwned.Store(false)
 				go func() {
 					defer close(rivalDone)
-					h.runRivalWorker(rctx)
+					h.runRivalWorker(rctx, &rivalOwned)
 				}()
 				return nil
 			},
@@ -723,6 +726,9 @@ func (h *harness) faults() []fault {
 				select {
 				case <-rivalDone:
 				case <-time.After(time.Minute):
+				}
+				if err == nil && !rivalOwned.Load() {
+					err = errors.New("the second worker never took the lease: no takeover was tested")
 				}
 				return err
 			}},
@@ -764,8 +770,12 @@ func (h *harness) forgetCheckpoints(ctx context.Context) error {
 }
 
 // runRivalWorker runs a second intelligence worker against the instance's
-// database until ctx ends, as a control plane on another host would.
-func (h *harness) runRivalWorker(ctx context.Context) {
+// database until ctx ends, as a control plane on another host would, and
+// sets owned once it holds the lease. A worker that is refused the lease is
+// finished, so a new one tries every few seconds, as the server's own
+// supervisor does: the first try always comes while the frozen control
+// plane's lease is still alive.
+func (h *harness) runRivalWorker(ctx context.Context, owned *atomic.Bool) {
 	db, err := database.New(h.cfg.DatabaseClient())
 	if err != nil {
 		h.logf("rival worker: %v", err)
@@ -781,24 +791,28 @@ func (h *harness) runRivalWorker(ctx context.Context) {
 	defer db.Close()
 	loader := intelligence.NewATTCKLoader(h.cfg.Intelligence.ATTCKDataPath)
 	classifier := intelligence.NewClassifier(loader, intelligence.NewTTPBuilder(h.cfg.Intelligence.InactivityWindow))
-	w := intelligence.NewWorker(classifier, db, 15*time.Second, h.cfg.Intelligence.WorkerBatchSize)
-	done := make(chan struct{})
-	go func() { defer close(done); w.Run(ctx) }()
-	owned := false
-	for !owned {
+	for ctx.Err() == nil {
+		w := intelligence.NewWorker(classifier, db, 15*time.Second, h.cfg.Intelligence.WorkerBatchSize)
+		done := make(chan struct{})
+		go func() { defer close(done); w.Run(ctx) }()
+		for running := true; running; {
+			select {
+			case <-done:
+				running = false
+			case <-time.After(time.Second):
+				if state, _ := w.Status(); state == "running" && !owned.Swap(true) {
+					h.logf("rival worker owns the lease")
+				}
+			}
+		}
 		select {
 		case <-ctx.Done():
-			<-done
-			h.logf("rival worker never owned the lease")
-			return
-		case <-time.After(2 * time.Second):
-		}
-		if state, _ := w.Status(); state == "running" {
-			owned = true
-			h.logf("rival worker owns the lease")
+		case <-time.After(5 * time.Second):
 		}
 	}
-	<-done
+	if !owned.Load() {
+		h.logf("rival worker never owned the lease")
+	}
 }
 
 func TestSoak(t *testing.T) {
@@ -953,6 +967,10 @@ func TestSoak(t *testing.T) {
 		// not write, and the disk guard frees its reserve within a second.
 		if f.LostDuring > 0 && !strings.HasPrefix(f.Name, "honeypot-") {
 			t.Errorf("%s lost %d accepted connections", f.Name, f.LostDuring)
+		}
+		// A second worker that never took the lease tested no takeover.
+		if f.Name == "worker-takeover" && f.Error != "" {
+			t.Errorf("worker-takeover: %s", f.Error)
 		}
 		// Below the floor the disk guard must have closed the honeypot: a
 		// run where every connection was still taken proves nothing.
