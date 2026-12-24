@@ -236,7 +236,7 @@ on Linux gave the published `SHA256SUMS` exactly. Later releases build with
 `-buildvcs=false` and do not depend on where the output goes: 1.1.2,
 rebuilt from its tag on Windows 11 on 2026-11-12 into a folder outside the
 repository, gave the published `SHA256SUMS` exactly, and so did 1.1.3 on
-2026-11-13.
+2026-11-13, and 1.1.4 on Linux with an empty build cache on 2026-12-24.
 
 ## Cutting a release
 

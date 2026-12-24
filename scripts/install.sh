@@ -40,7 +40,7 @@ QPOT_GH_REPO="YurilLAB/QPot"
 # commit that passed CI until the first release, then the tag's commit (see
 # "Releases" in README.md). git checks the checkout is exactly this commit;
 # a test checks both installers pin the same commit from main's history.
-QPOT_SOURCE_COMMIT_PINNED="5aed882473c78919805d310a0c32fc2f856b2604"
+QPOT_SOURCE_COMMIT_PINNED="2d850a850a4f28dee0f8b67b5e05c82d6699922e"
 INSTALL_DIR="${HOME}/.local/bin"
 DOWNLOAD_BASE="${QPOT_DOWNLOAD_BASE:-${QPOT_REPO}/releases/download}"
 SOURCE_REPO="${QPOT_SOURCE_REPO:-${QPOT_REPO}.git}"
