@@ -16,6 +16,9 @@ name: CI
 #   netguard-integration - actual IPv4/IPv6 packet containment in owned namespaces.
 #   build-run    - the binary actually runs (CLI smoke) and renders a valid,
 #                  non-self-identifying docker-compose.
+#   setup-isolation - default `qpot setup` on the runner's own Docker, which has
+#                  no gVisor: it must stop before it creates anything, name the
+#                  cause and the choices, and never lower the isolation itself.
 #   govulncheck  - known CVEs reachable from our code (stdlib + deps), incl. a
 #                  scan of the built binary.
 #   gosec        - source-level security anti-patterns (SQL injection, weak
@@ -580,6 +583,25 @@ jobs:
           name: qpot-linux-amd64
           path: qpot
           if-no-files-found: error
+
+  setup-isolation:
+    name: Default setup on a Docker without gVisor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build qpot binary
+        run: go build -o qpot ./cmd/qpot
+      - name: Set up with the defaults, as a new user does
+        # The smoke run above chooses sandbox_mode none, so it cannot see what
+        # the default does where gVisor is missing. This job must never be
+        # given gVisor or a changed config.
+        run: bash scripts/test-setup-isolation.sh ./qpot
 
   govulncheck:
     name: Vulnerability scan (govulncheck)
