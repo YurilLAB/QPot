@@ -4,9 +4,12 @@ name: Extended Fuzzing
 # enough to exercise the seed corpora and catch a target that no longer
 # compiles or crashes immediately, but far too short to find deeper bugs. This
 # workflow runs the same targets for much longer on a schedule (and on demand),
-# so the mutation engine has time to explore. A real finding (panic or a
-# "Failing input written") fails the job AND uploads the crashing input as an
-# artifact so it can be added to testdata/ as a regression seed.
+# so the mutation engine has time to explore. The targets are divided over
+# parallel jobs (scripts/fuzz-shard.sh), because one job cannot fuzz them all
+# within its time limit: it was stopped every night before it reached the last
+# ones. A finding (a panic or a "Failing input written") fails its job AND
+# uploads the crashing input as an artifact, so it can be added to testdata/ as
+# a regression seed.
 #
 # It deliberately does NOT run on every push (long fuzzing on every PR would be
 # wasteful and slow); CI's fuzz-smoke covers the per-push signal.
@@ -31,11 +34,17 @@ concurrency:
 
 jobs:
   extended-fuzz:
-    name: Fuzz each target (${{ github.event.inputs.fuzztime || '120' }}s)
+    name: Fuzz share ${{ matrix.share }} (${{ github.event.inputs.fuzztime || '120' }}s per target)
     runs-on: ubuntu-latest
-    # The current 75 targets need 150 minutes at the default 120s each.
-    # Leave headroom for setup, compilation and occasional retries.
-    timeout-minutes: 210
+    strategy:
+      # A crash in one share must not stop the others.
+      fail-fast: false
+      matrix:
+        share: ["1/10", "2/10", "3/10", "4/10", "5/10", "6/10", "7/10", "8/10", "9/10", "10/10"]
+    # A share has about 12 targets, 24 minutes of fuzzing at 120s each. The
+    # limit leaves room for compiling, retries and more targets;
+    # TestExtendedFuzzingFitsItsTimeLimit fails when they no longer fit.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -45,68 +54,22 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Fuzz every target
+      - name: Fuzz every target of this share
         env:
+          SHARE: ${{ matrix.share }}
           FUZZTIME: ${{ github.event.inputs.fuzztime || '120' }}
         run: |
-          # errexit is intentionally OFF: we inspect each target's exit code
-          # ourselves to distinguish a real crash from Go's short-fuzztime
-          # deadline flake (a worker mid-exec when the deadline fires), exactly
-          # as the CI fuzz-smoke job does. The `fail` var + final exit carry the
-          # job status.
-          set -uo pipefail
-          set +e
-
-          # Discover "<package> <FuzzName>" pairs. Collect via mapfile so a
-          # failing target reliably fails the job (a pipe into `while` would run
-          # the loop in a subshell and swallow the status).
-          mapfile -t targets < <(
-            grep -rl 'func Fuzz' --include='*_test.go' . | while read -r f; do
-              pkg="./$(dirname "$f")"
-              grep -oE 'func Fuzz[A-Za-z0-9_]+' "$f" | sed 's/^func //' | while read -r fn; do
-                echo "$pkg $fn"
-              done
-            done | sort -u
-          )
-          echo "Fuzzing ${#targets[@]} targets for ${FUZZTIME}s each"
-
-          run_one() { go test "$1" -run '^$' -fuzz "^${2}\$" -fuzztime "${FUZZTIME}s" 2>&1; }
-
-          # A deadline failure without a crash marker may be a short-fuzztime
-          # flake. Retry once, but require a successful run: repeated deadlines
-          # are inconclusive and must not turn a failed check green. A crash
-          # (panic or "Failing input written") fails without retrying.
-          is_flake() {
-            grep -q 'context deadline exceeded' <<<"$1" \
-              && ! grep -qE 'panic:|Failing input written|runtime error' <<<"$1"
-          }
-
-          fail=0
-          for line in "${targets[@]}"; do
-            pkg="${line%% *}"; fn="${line##* }"
-            echo "::group::$pkg $fn"
-            out="$(run_one "$pkg" "$fn")"; rc=$?
-            echo "$out"
-            if [ "$rc" -ne 0 ] && is_flake "$out"; then
-              echo "::warning::$fn hit a fuzzing-deadline flake; retrying once"
-              out="$(run_one "$pkg" "$fn")"; rc=$?
-              echo "$out"
-              if [ "$rc" -ne 0 ] && is_flake "$out"; then
-                echo "::error::$fn hit the deadline again; fuzzing did not complete successfully"
-              fi
-            fi
-            echo "::endgroup::"
-            if [ "$rc" -ne 0 ]; then echo "::error::fuzz target $fn FAILED"; fail=1; fi
-          done
-          exit "$fail"
+          echo "ARTIFACT=fuzz-crashers-${SHARE%/*}" >> "$GITHUB_ENV"
+          bash scripts/fuzz-shard.sh "$SHARE" "$FUZZTIME" "$RUNNER_TEMP/fuzz-crashers"
 
       - name: Upload any crashing inputs
-        # On a real finding Go writes the reproducer under <pkg>/testdata/fuzz/<Fuzz>/;
-        # capture it so the exact crashing bytes can be replayed locally and added
-        # as a permanent regression seed.
-        if: failure()
+        # The exact crashing bytes, under the path they belong at in the
+        # repository: replay them locally, then commit them as a regression
+        # seed. always(), because a job that runs into its time limit is
+        # cancelled, not failed, and may have found a crash before that.
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fuzz-crashers
-          path: "**/testdata/fuzz/**"
-          if-no-files-found: warn
+          name: ${{ env.ARTIFACT }}
+          path: ${{ runner.temp }}/fuzz-crashers
+          if-no-files-found: ignore
