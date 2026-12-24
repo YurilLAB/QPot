@@ -370,14 +370,14 @@ func runDoctor(ctx context.Context, w io.Writer, instanceName string) error {
 		return hostsetup.E("QP-INST-001").Wrap(err)
 	}
 	if !mgr.IsRunning(ctx) {
-		cs := []check{{Name: "containers", Level: "fail", Detail: "not running (qpot up -d" + iflagFor(instanceName) + ")", Code: "QP-INST-007"}}
+		cs, refused := doctor.StoppedInstanceChecks(ctx, cfg, "qpot up -d"+iflagFor(instanceName))
 		// A disk below the guard's floor is why `qpot up` refuses to start
 		// it: say so here, where the operator looks next.
 		if guard := doctor.DiskGuardCheck(cfg, hostsetup.DataFreeBytes); guard.Level != "ok" {
 			cs = append(cs, guard)
 		}
 		printChecksTo(w, "Instance "+instanceName, cs)
-		return stoppedInstanceError(instanceName, hostFailed, host, cs)
+		return stoppedInstanceError(instanceName, hostFailed, host, cs, refused)
 	}
 	cs := healthChecks(ctx, cfg, mgr, !systemdManaged(cfg))
 	printChecksTo(w, "Instance "+instanceName, cs)
@@ -390,10 +390,14 @@ func runDoctor(ctx context.Context, w io.Writer, instanceName string) error {
 
 // stoppedInstanceError is doctor's error for a stopped instance: the first
 // failed check's own Why and Fix (doctor.Failure), naming the instance when
-// it is the only failure.
-func stoppedInstanceError(instanceName string, hostFailed bool, host, cs []check) *hostsetup.Error {
+// it is the only failure. refused is why `qpot up` would not start it.
+func stoppedInstanceError(instanceName string, hostFailed bool, host, cs []check, refused *hostsetup.Error) *hostsetup.Error {
 	e := doctor.Failure(host, cs)
-	if !hostFailed { // the stopped instance is the only failure
+	switch {
+	case hostFailed:
+	case refused != nil:
+		e.WithWhy("%s", refused.Cause()).WithFix("%s", refused.Remedy())
+	default: // the stopped instance is the only failure
 		e.WithWhy("Instance %q is not running.", instanceName).WithFix("Start it with: qpot up -d%s", iflagFor(instanceName))
 	}
 	return e

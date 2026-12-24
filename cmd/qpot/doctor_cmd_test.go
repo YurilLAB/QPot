@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"os"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -61,14 +62,49 @@ func TestDoctorStoppedInstanceError(t *testing.T) {
 		inst, fix string
 	}{{"dtest", "Start it with: qpot up -d -i dtest"}, {"default", "Start it with: qpot up -d"}} {
 		stopped := []check{{Name: "containers", Level: "fail", Detail: "not running", Code: "QP-INST-007"}}
-		e := stoppedInstanceError(tc.inst, false, []check{ok}, stopped)
+		e := stoppedInstanceError(tc.inst, false, []check{ok}, stopped, nil)
 		if e.Code != "QP-INST-007" || e.Cause() != `Instance "`+tc.inst+`" is not running.` || e.Remedy() != tc.fix || e.Details != "" {
 			t.Fatalf("%s: %s Why %q Fix %q Details %q", tc.inst, e.Code, e.Cause(), e.Remedy(), e.Details)
 		}
-		e = stoppedInstanceError(tc.inst, true, []check{docker}, stopped)
+		e = stoppedInstanceError(tc.inst, true, []check{docker}, stopped, nil)
 		entry := e.Entry()
 		if e.Code != "QP-DOCKER-001" || e.Cause() != entry.Cause || e.Remedy() != entry.Fix {
 			t.Fatalf("%s with no docker: %s Why %q Fix %q", tc.inst, e.Code, e.Cause(), e.Remedy())
 		}
+	}
+}
+
+// On a Docker without gVisor every host check passed, and doctor then told
+// the owner to run the `qpot up -d` that is certain to be refused. It now
+// makes the check `qpot up` makes, and says what that says.
+func TestDoctorNamesTheMissingIsolation(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the stand-in docker is a shell script")
+	}
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	if err := runInstance("create", "iso-doc"); err != nil {
+		t.Fatal(err)
+	}
+	standInDocker(t, `{"runc":{}}`)
+	var out bytes.Buffer
+	e := hostsetup.AsError(runDoctor(context.Background(), &out, "iso-doc"))
+	if e == nil || e.Code != "QP-DOCKER-011" {
+		t.Fatalf("doctor without gVisor: %v\n%s", e, out.String())
+	}
+	if !strings.Contains(e.Cause(), `no "runsc" runtime`) || !strings.Contains(e.Remedy(), "qpot setup --sandbox none") {
+		t.Errorf("Why %q\nFix %q", e.Cause(), e.Remedy())
+	}
+	if all := out.String() + e.Cause() + e.Remedy() + e.Details; strings.Contains(all, "qpot up") {
+		t.Errorf("doctor recommends a start that is certain to be refused:\n%s", all)
+	}
+
+	// With gVisor there, the stopped instance is the only problem again.
+	standInDocker(t, `{"runc":{},"runsc":{}}`)
+	out.Reset()
+	e = hostsetup.AsError(runDoctor(context.Background(), &out, "iso-doc"))
+	if e == nil || e.Code != "QP-INST-007" || e.Remedy() != "Start it with: qpot up -d -i iso-doc" {
+		t.Fatalf("doctor with gVisor: %v\n%s", e, out.String())
 	}
 }

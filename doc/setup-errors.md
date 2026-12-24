@@ -752,8 +752,8 @@ Exit status 0 means success; 1 is a usage error (an unknown flag).
 
 **The containers could not be started.**
 
-- Why: Docker Compose stopped with an error (shown above), often a missing image or a port in use.
-- Fix: Read the messages above, fix what they name, then run qpot setup again (or qpot up -d).
+- Why: Docker Compose ran and stopped with an error, often a missing image or a port in use. Its own messages come before this error.
+- Fix: Read the messages from Docker Compose, fix what they name, then run qpot setup again (or qpot up -d).
 
 ### QP-INST-004
 

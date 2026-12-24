@@ -29,6 +29,7 @@ import (
 	"github.com/qpot/qpot/internal/diskguard"
 	"github.com/qpot/qpot/internal/hostsetup"
 	"github.com/qpot/qpot/internal/instance"
+	"github.com/qpot/qpot/internal/security"
 )
 
 // Check is one line of a setup/doctor report. A failed or warning check
@@ -125,6 +126,34 @@ func DockerChecks(st hostsetup.DockerState, mem func() int64, free func(string) 
 		}
 	}
 	return cs
+}
+
+// StoppedInstanceChecks are the instance checks for one that is not running.
+// `qpot up` first checks that Docker has the isolation the settings ask for,
+// so that check is made here too: without it a host without gVisor passed
+// every host check and was then told to run a `qpot up` certain to refuse.
+//
+// The error is that refusal, with the Why and Fix of this case, or nil. A
+// Docker that does not answer is left to the host checks.
+func StoppedInstanceChecks(ctx context.Context, cfg *config.Config, startCommand string) ([]Check, *hostsetup.Error) {
+	const name = "honeypot isolation"
+	stopped := Check{"containers", "fail", "not running (" + startCommand + ")", "QP-INST-007"}
+	selected, err := instance.CheckSandbox(ctx, cfg)
+	if err != nil {
+		e := hostsetup.AsError(err)
+		if !errors.Is(err, security.ErrRuntimeNotRegistered) && e.Code != "QP-DOCKER-010" {
+			return []Check{stopped}, nil
+		}
+		stopped.Detail = "not running; it cannot start with the isolation above"
+		return []Check{{name, "fail", e.Cause(), e.Code}, stopped}, e
+	}
+	switch {
+	case selected.Fallback:
+		return []Check{{name, "warn", fmt.Sprintf("Docker cannot run %s; security.sandbox_fallback: docker starts the honeypots in standard containers", selected.Requested), "QP-DOCKER-011"}, stopped}, nil
+	case selected.Runtime == "":
+		return []Check{{Name: name, Level: "ok", Detail: "standard Docker containers (security.sandbox_mode: none)"}, stopped}, nil
+	}
+	return []Check{{Name: name, Level: "ok", Detail: fmt.Sprintf("Docker can run %s (%s)", selected.Requested, selected.Runtime)}, stopped}, nil
 }
 
 // ServiceStater reports the state of an instance's compose services

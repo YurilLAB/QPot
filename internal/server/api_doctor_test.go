@@ -8,6 +8,8 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -228,8 +230,8 @@ func TestDoctorFirstFailureIsTheHosts(t *testing.T) {
 	}
 }
 
-// The instance checks the API runs: a stopped instance is one failed check
-// naming the start command; a running one gets qpot doctor's checks, with
+// The instance checks the API runs: a stopped instance has its isolation and
+// one failed check naming the start command; a running one gets qpot doctor's checks, with
 // this server as its control plane.
 func TestInstanceDoctorChecks(t *testing.T) {
 	a := newAPITestServer(t, "api-doc-inst", func(c *config.Config) {
@@ -242,11 +244,31 @@ func TestInstanceDoctorChecks(t *testing.T) {
 		t.Fatal(err)
 	}
 	ctx := context.Background()
+	path := os.Getenv("PATH")
+	t.Setenv("PATH", t.TempDir()) // no docker: the host checks report that
 
 	cs := a.s.instanceDoctorChecks(ctx, cfg)
-	if len(cs) != 1 || cs[0].Level != "fail" || cs[0].Code != "QP-INST-007" || !strings.Contains(cs[0].Detail, "qpot up -d -i api-doc-inst") {
+	if len(cs) != 2 || cs[0].Level != "ok" || cs[1].Level != "fail" || cs[1].Code != "QP-INST-007" || !strings.Contains(cs[1].Detail, "qpot up -d -i api-doc-inst") {
 		t.Fatalf("stopped: %+v", cs)
 	}
+	// Without gVisor `qpot up` refuses: the report says so instead of
+	// recommending it.
+	if runtime.GOOS != "windows" {
+		bin := t.TempDir()
+		if err := os.WriteFile(filepath.Join(bin, "docker"), []byte("#!/bin/sh\necho '{\"runc\":{}}'\n"), 0o755); err != nil { // #nosec G306 -- test stand-in must be executable
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		mode := cfg.Security.SandboxMode
+		cfg.Security.SandboxMode = "gvisor"
+		cs = a.s.instanceDoctorChecks(ctx, cfg)
+		cfg.Security.SandboxMode = mode
+		if len(cs) != 2 || cs[0].Level != "fail" || cs[0].Code != "QP-DOCKER-011" || !strings.Contains(cs[0].Detail, `no "runsc" runtime`) ||
+			cs[1].Code != "QP-INST-007" || strings.Contains(cs[1].Detail, "qpot up") {
+			t.Fatalf("stopped without gVisor: %+v", cs)
+		}
+	}
+	t.Setenv("PATH", path)
 
 	a.runner.running = true
 	a.runner.states = map[string]instance.ServiceState{"database": {State: "running", Health: "healthy"}, "collector": {State: "running"}, "cowrie": {State: "exited"}}
@@ -266,7 +288,7 @@ func TestInstanceDoctorChecks(t *testing.T) {
 	}
 
 	a.s.api.runner = nil // no runner and no manager: the containers cannot be reached
-	if cs := a.s.instanceDoctorChecks(ctx, cfg); len(cs) != 1 || cs[0].Code != "QP-INST-007" {
+	if cs := a.s.instanceDoctorChecks(ctx, cfg); len(cs) != 2 || cs[1].Code != "QP-INST-007" {
 		t.Fatalf("unreachable: %+v", cs)
 	}
 }

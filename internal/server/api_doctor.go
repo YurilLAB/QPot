@@ -70,8 +70,8 @@ func hostDoctorChecks(ctx context.Context) []doctor.Check { return doctor.HostCh
 func (s *Server) instanceDoctorChecks(ctx context.Context, cfg *config.Config) []doctor.Check {
 	runner := s.liveRunner()
 	if runner == nil || !runner.IsRunning(ctx) {
-		return []doctor.Check{{Name: "containers", Level: "fail",
-			Detail: "not running (qpot up -d" + iFlag(cfg.InstanceName) + ")", Code: "QP-INST-007"}}
+		cs, _ := doctor.StoppedInstanceChecks(ctx, cfg, "qpot up -d"+iFlag(cfg.InstanceName))
+		return cs
 	}
 	st := s.serviceStater()
 	if st == nil {

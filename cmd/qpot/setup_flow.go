@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -1032,13 +1033,29 @@ func realStart(ctx context.Context, cfg *config.Config, service bool) (string, e
 	// and leaves the running ones alone.
 	if !mgr.AllRunning(ctx) {
 		if err := mgr.Start(ctx, true); err != nil {
-			return "", hostsetup.E("QP-INST-003").Wrap(err)
+			return "", startError(err)
 		}
 	}
 	if _, logPath, err := backgroundServe(cfg); err != nil {
 		return "", hostsetup.E("QP-WEB-001").WithDetails("%v\nlog: %s", err, logPath)
 	}
 	return "", nil
+}
+
+// startError is what setup says when Manager.Start fails. Start refuses for
+// many reasons before Docker Compose runs, each with a code that names the
+// cause and the fix: only a failed Compose is told as one.
+func startError(err error) *hostsetup.Error {
+	var coded *hostsetup.Error
+	switch {
+	case errors.As(err, &coded) && coded != nil:
+		return coded
+	case errors.Is(err, instance.ErrComposeUp):
+		return hostsetup.E("QP-INST-003").Wrap(err)
+	}
+	return hostsetup.E("QP-INST-003").
+		WithWhy("QPot stopped while preparing the start, before Docker Compose ran; the details below say why.").
+		WithFix("Fix what the details name, then run qpot setup again (or qpot up -d).").Wrap(err)
 }
 
 func realHealth(ctx context.Context, cfg *config.Config, service bool, timeout time.Duration) []check {

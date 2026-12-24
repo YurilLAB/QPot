@@ -26,6 +26,11 @@ import (
 	"github.com/qpot/qpot/internal/vectorstate"
 )
 
+// ErrComposeUp marks a start that failed in Docker Compose itself, whose own
+// messages are on the terminal. Every other error of Start comes from before
+// Compose ran, or from checking what it started.
+var ErrComposeUp = errors.New("docker compose up failed")
+
 // composePSEntry is one container row from `docker compose ps --format json`.
 // Field tags are matched case-insensitively, so they cover docker compose v2's
 // capitalised keys ("Service", "State", "Health").
@@ -316,7 +321,7 @@ func (m *Manager) Start(ctx context.Context, detach bool) error {
 	cmd.Dir = m.config.DataPath
 	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("docker compose up failed (see the output above): %w", err)
+		return fmt.Errorf("%w (see the output above): %w", ErrComposeUp, err)
 	}
 	if err := m.verifyStartedSandbox(ctx, sandboxServices(m.config, m), selection); err != nil {
 		return err
